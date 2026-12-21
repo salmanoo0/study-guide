@@ -1,0 +1,65 @@
+/* A small observatory for the maths library */
+.sparkle{position:fixed;pointer-events:none;z-index:20;line-height:1;translate:-50% -50%;font-size:16px}
+:root{--bg:#f6f7fe;--shadow:0 5px 18px #34336507,0 1px 2px #28244705}
+body{background-image:radial-gradient(ellipse at 65% 10%,#947aff12,transparent 55%);background-repeat:no-repeat}
+.top{display:flex;justify-content:space-between}
+#account{display:inline-flex;align-items:center;gap:7px;padding:0 14px;height:41px;font-size:13px;color:white;background:#6346db;border-radius:13px;white-space:nowrap}
+#account:hover{background:#543acd;box-shadow:0 4px 10px #4e32bb33}
+#account[data-state=ok]{background:var(--mint);color:var(--green)}
+#account[data-state=error]{background:var(--cream);color:var(--amber)}
+.hero,[data-theme=dark] .hero,.profile-art{background:radial-gradient(ellipse at 72% 125%,#bd79f7 0%,transparent 54%),radial-gradient(ellipse at 15% -40%,#6353cc,transparent 65%),linear-gradient(118deg,#221d61,#4637aa 64%,#302277);color:#fff;border:0}
+.hero{box-shadow:0 12px 30px -18px #4931ac94}
+.hero:after{background-image:radial-gradient(circle,#fff9 1px,transparent 1.65px),radial-gradient(circle,#fffd 1.25px,transparent 1.75px);background-size:77px 73px,137px 89px;background-position:18px 41px,61px 4px;mask-image:linear-gradient(90deg,transparent 22%,#0009 60%,black)}
+.hero .eyebrow,[data-theme=dark] .hero .eyebrow{color:#eee7ff}
+.hero .eyebrow:before{content:"";width:20px;height:3px;border-radius:4px;background:#ffce77}
+.hero h1{color:white;font-weight:660}
+.hero h1 span{color:#e4dcff}
+.hero .stats,.hero .stats svg,[data-theme=dark] .hero .stats,[data-theme=dark] .hero .stats svg{color:#f4f0ff}
+.hero .stats svg{opacity:.86}
+.hero .btn.primary{background:#fff;color:#3b2c93;border-color:white;box-shadow:0 3px 0 #c1b8fc,0 7px 16px #1a10364d}
+.hero .btn.glass,[data-theme=dark] .hero .btn.glass{background:#f9faff1f;border-color:#fafaff55;color:white}
+.hero .btn:hover{transform:translateY(-2px)}
+.hero .btn.glass:hover{background:#fff3}
+.hero .resume{margin-top:17px;color:#fff;font-size:13px;font-weight:600;max-width:52%}
+.art{width:51%;right:1%}
+.meter{margin-left:auto;display:flex;gap:3px;min-width:65px}
+.meter span{height:6px;flex:1;background:var(--track);border-radius:10px}
+.meter span.g{background:#805ef6}.meter span.m{background:#ffab63}
+.badge-star{float:right;display:grid;place-items:center;transform:rotate(11deg);width:29px;height:29px;border-radius:10px;background:var(--cream);color:#f3981e;font-size:19px}
+.progress{background:radial-gradient(ellipse at 95% 0%,#a692ff1e,transparent 65%),var(--surface)}
+.ring{outline:1px dashed #9c90ed78;outline-offset:4px;margin:4px}
+.ch-num{background:#6049d8;color:#fff}
+.chapter[data-ch="2"] .ch-num{background:#167769}
+.chapter[data-ch="3"] .ch-num{background:#b45229}
+.chapter[data-ch="4"] .ch-num{background:#924dae}
+summary{background:linear-gradient(100deg,#a395ff0f,transparent)}
+.lesson .emblem{transition:transform .22s}
+.lesson:hover .emblem{transform:rotate(-7deg) scale(1.06)}
+.page-head{padding:24px 28px 28px;border-radius:24px;background:linear-gradient(110deg,var(--soft),var(--surface));position:relative;isolation:isolate;overflow:hidden}
+.page-head:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#9486e81c 1px,transparent 1px),linear-gradient(90deg,#9486e81c 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 30%,black)}
+#profile{width:min(410px,92%);background:var(--surface);color:var(--ink);border:none;border-radius:24px;box-shadow:0 20px 120px #140d5244;padding:0;max-height:92dvh;overflow-y:auto}
+#profile[open]{animation:enter .23s ease-out both}
+#profile::backdrop{background:#14103280;backdrop-filter:blur(5px)}
+.profile-art{height:116px;position:relative;overflow:hidden}
+.profile-art:before{content:'';position:absolute;inset:0;background:url(space.svg) center / 225px auto no-repeat}
+#dismiss{position:absolute;top:12px;right:12px;border-radius:50%;color:white;background:#fff2;padding:6px}
+#profile section{padding:22px 27px 26px}
+#profile p,#profile small,#address{display:block;margin-top:9px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#profile label{display:block;font-size:13px;font-weight:700;margin-top:14px}
+#profile input{display:block;background:var(--shade);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;margin-top:6px;font-size:16px;font-weight:500}
+#profile .btn{width:100%;margin-top:14px}
+#profile small{font-size:11.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+#authMessage:not(:empty){color:var(--amber);background:var(--cream);padding:10px;border-radius:10px;font-size:13px;margin-top:12px}
+.auth-links,#backLogin{display:flex;justify-content:space-between;color:var(--accent);font-size:13px;margin-top:17px}
+#leave{color:var(--accent)}#retry{background:var(--soft);color:var(--accent)}
+@media(max-width:940px){.actions{gap:5px}#subjects a{padding-inline:8px;gap:5px}#account{padding-inline:10px}.meter{min-width:46px}.art{right:-1%;width:48%}}
+@media(max-width:805px) and (min-width:701px){#account span{display:none}#subjects{gap:0}#subjects a{padding-inline:6px}.brand{font-size:20px}.actions .tool,#account{height:35px;width:35px;justify-content:center}.hero .group{gap:8px}.hero .btn{padding:10px}.art{width:44%}}
+@media(max-width:700px){
+.top{display:grid}#account{height:35px;gap:5px;font-size:12px;border-radius:11px}
+.art{width:55%;top:0;height:140px;right:-4%}.hero .resume{max-width:100%;font-size:11px}
+.hero .eyebrow{letter-spacing:.9px}.hero .eyebrow:before{display:none}
+.hero h1{margin-bottom:21px}.hero .stats{justify-content:flex-start;gap:15px}
+.meter{display:none}.page-head{padding:16px}.page-head h1{font-size:26px}
+}
+@media(max-width:390px){#account svg{display:none}.brand{font-size:19px}.brand img{width:28px}.hero .stats{gap:9px}.actions{gap:4px}.hero .btn{padding-inline:4px}.hero .art{top:-5px}.hero .eyebrow{font-size:9px}}
+@media(max-width:345px){#account{padding:0 6px;font-size:11px}.brand{font-size:17px}.hero .stats{font-size:10px}.hero .stats svg{width:13px}}
