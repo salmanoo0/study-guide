@@ -1,5 +1,7 @@
 const el=id=>document.getElementById(id),app=el('app'),screenBox=el('screen');
 const icons={
+trend:'M3 18L10 11L14 15L21 6M14 6H21V13',
+layers:'M2 8L12 3 22 8 12 13Z M2 12L12 17 22 12M2 16L12 21 22 16',
 book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
 calc:'M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 7h8M8 12h.1M12 12h.1M16 12h.1M8 17h.1M12 17h.1M16 17h.1',
 flask:'M9 3h6m-5 0v6L3 19q-1 2 2 2h14q3 0 2-2L14 9V3M7 14h10',
@@ -26,12 +28,14 @@ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
 };
 const i=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
 function read(key,def){try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}}
-function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+let cloudWrite=null;
+function put(k,v,field){
+if(cloudWrite && k!=='study-sound'){cloudWrite(k,field);return}try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const st=read('sg',{}), saved=new Set(read('study-saved',[])), pages=read('study-pages',{});
 let sound=read('study-sound',true),ac,lastHover=0,last=read('study-last',''),filter='all',search='',folded=new Set(),lastHash='',mixList=[],reviewList=[],deck=null;
 const qs=done.flatMap(l=>l.qs.map((q,n)=>({l,q,n,key:l.id+n}))),total=qs.length,slides=Object.values(S).reduce((a,b)=>a+b,0);
 function layout(){
-el('subjects').innerHTML=[['home','Math','calc'],['english','English','book'],['science','Science','flask']].map(([k,t,ic])=>`<a href="#${k}" data-sub="${k}">${i(ic,18)}${t}${k==='home'?'':i('lock',13)}</a>`).join('');
+el('subjects').innerHTML=[['home','Math','calc'],['english','English','book'],['science','Science','flask']].map(([k,t,ic])=>`<a href="#${k}" data-sub="${k}">${i(ic,18)}${t}${k==='english'?i('lock',13):''}</a>`).join('');
 prefs()
 }
 function prefs(){
@@ -64,26 +68,41 @@ const emblem=l=>`<span class="emblem ${l.id}">${l.lock?i('lock'):symbol[l.id]}</
 const bookmark=l=>`<button class="bookmark tool" data-save="${l.id}" aria-label="Save lesson ${l.n}" title="${saved.has(l.id)?'Remove bookmark':'Bookmark lesson'}" aria-pressed="${saved.has(l.id)}">${i('save',20)}</button>`;
 const meta=l=>`<span class="meta">${i('pen',14)}${l.qs.length} questions ${l.slides?`<span>·</span>${i('slides',15)}${S[l.slides]} slides`:''}</span>`;
 function hero(){
-let resume=find(last),first=resume||done[0];
-return `<section class="hero"><div class="hero-copy"><div class="eyebrow">Semester 1 <span></span> Chapters 1–4</div>
+let resume=find(last.split('/')[0]),first=resume||done[0];
+return `<section class="hero"><div class="hero-copy"><div class="eyebrow"><b>${i("calendar",15)} Semester 1</b><span></span> Chapters 1–4</div>
 <h1>Math <span>study guide</span></h1>
 <div class="stats"><span>${i('book')} ${done.length} lessons</span><span>${i('pen')} ${total} questions</span><span>${i('slides')} ${slides} slides</span></div>
-<div class="group"><a class="btn primary" href="#${first.id}">${resume?'Continue studying':'Start studying'} ${i('arrow',18)}</a><a class="btn glass" href="#mix">${i('shuffle',18)}Mixed practice</a></div></div><img src="algebra.svg" alt="" class="art"></section>`
+<div class="group"><a class="btn primary" href="#${resume&&/^l\d\d(\/(qs|slides))?$/.test(last)?last:first.id}">${resume?'Continue studying':'Start studying'} ${i('arrow',18)}</a><a class="btn glass" href="#mix">${i('shuffle',18)}Mixed practice</a></div>${resume?'<div class="resume">Lesson '+resume.n+' · '+resume.t+(last.endsWith('/slides')?' · Slide '+(pages[resume.id]||1):last.endsWith('/qs')?' · Practice':'')+'</div>':''}</div><img src="landscape.svg" alt="" class="art"></section>`
 }
-function progress(){
-let g=correct(),m=qs.filter(q=>state(q)==='m').length,pct=Math.round(g*100/total);
-return `<section class="panel progress"><h2>Your progress</h2><div class="progress-inner"><div class="ring" style="--g:${g*360/total}deg;--m:${(g+m)*360/total}deg"><div><strong>${pct}%</strong><small>Mastered</small></div></div>
-<div class="legend">${[['Got it',g],['Missed it',m],['Untried',total-g-m]].map(([s,n])=>`<div><em></em>${s}<b>${n}</b></div>`).join('')}</div></div>
-${m?`<a class="btn wide" href="#review">${i('retry')}Review missed (${m})</a>`:`<p class="progress-note">${g===total?'You got every question right!':g?'Keep going! Mark questions as you practice.':'Mark answers in practice to track your progress.'}</p>`}</section>`
+function sparkle(button){
+  if(!button.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=button.getBoundingClientRect();
+  for(let n=0;n<8;n++){
+    const star=document.createElement('span'),theta=Math.PI*n/4,d=n%2?46:62;
+    star.className='sparkle';star.setAttribute('aria-hidden','true');
+    star.textContent=n%2?'✦':'★';star.style.color=['#ffbc40','#21938b','#20bf9b'][n%3];
+    star.style.left=(r.left+r.width/2)+'px';star.style.top=(r.top+r.height/2)+'px';document.body.append(star);
+    const flight=star.animate([{opacity:1,transform:'scale(.5)'},{opacity:1,offset:.5},{opacity:0,transform:'translate('+Math.cos(theta)*d+'px,'+Math.sin(theta)*d+'px) rotate(80deg) scale(1.2)'}],{duration:580,easing:'ease-out'});
+    flight.onfinish=flight.oncancel=()=>star.remove();
+  }
+}
+function lessonMeter(l){
+return '<span class="meter" aria-label="'+correct(l)+' of '+l.qs.length+' mastered">'+l.qs.map((_,n)=>'<span class="'+(st[l.id+n]||'')+'"></span>').join('')+'</span>'
+}
+function progress(list=qs,review='review'){
+let total=list.length,g=list.filter(q=>state(q)==='g').length,m=list.filter(q=>state(q)==='m').length,pct=Math.round(g*100/total);
+return `<section class="panel progress"><h2>Your progress <span class="chart-icon">${i("trend",18)}</span></h2><div class="progress-inner"><div class="ring" style="--g:${g*360/total}deg;--m:${(g+m)*360/total}deg"><div><strong>${pct}%</strong><small>Mastered</small></div></div>
+<div class="legend">${[['Got it',g],['Missed it',m],['Not started',total-g-m]].map(([s,n])=>`<div><em></em>${s}<b>${n}</b></div>`).join('')}</div></div>
+${m?`<a class="btn wide" href="#${review}">${i('retry')}Review missed (${m})</a>`:`<p class="progress-note">${g===total?'You got every question right!':g?'Keep going! Mark questions as you practice.':'Mark your answers in practice to see your progress here.'}</p>`}</section>`
 }
 function sidebar(){let next=all.find(l=>l.lock),n=Math.round(done.length/all.length*100);
-return progress()+`<a class="tip" href="#mistakes"><div class="bulb"><svg width="59" height="66" viewBox="0 0 62 70"><g transform="rotate(13 31 35)" stroke="#553a25" stroke-width="2.3"><path fill="#ffc845" d="M21 49C20 42 12 40 12 29a19 19 0 1 1 38 0c0 11-8 13-9 20Z"/><path d="M18 28q0-9 9-12" stroke="white" stroke-width="3"/><path d="M24 29v3m14-3v3m-10 3q3 4 6 0"/><path d="M22 49h18v9H22Z" fill="#fff"/><path d="M23 54h16m-12 5q4 8 8 0M3 31h3m2-17 3 3M19 4l2 3m10-6v4m13-1-2 3m12 6-3 4m5 12h4"/></g></svg></div>
-<h2>Mistakes to avoid</h2><p>${M.length} reminders to review<br>before your next test.</p><b>Open list ${i('arrow',16)}</b></a>
+return progress()+`<a class="tip" href="#mistakes"><img class="notebook" width="110" height="110" src="notebook.svg" alt="">
+<h2>Mistakes to avoid</h2><p>${M.length} common errors<br>and how to avoid them.</p><b>Review tips ${i('arrow',16)}</b></a>
 <section class="panel coverage"><h3>Syllabus coverage <b>${n}%</b></h3><div class="track"><div style="width:${n}%"></div></div><p>${done.length} of ${all.length} lessons ready</p><small>Next up · ${next.n} ${next.t}</small></section>`}
 
 function home(){
 app.innerHTML=hero()+`<div class="dashboard"><section class="library"><div class="library-head"><h2>Lessons</h2><a class="mini" href="#mistakes">Mistakes ${i('arrow',14)}</a><div class="switch"><button data-filter="all">All</button><button data-filter="saved">${i('save',16)}Saved</button></div>
-<label class="search">${i('search',18)}<input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons"></label></div><div id="chapters"></div></section><aside>${sidebar()}</aside></div>`;
+<label class="search">${i('search',18)}<input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons"><kbd>/</kbd></label></div><div id="chapters"></div></section><aside>${sidebar()}</aside></div>`;
 el('search').value=search;el('search').oninput=e=>{search=e.target.value;chapters()};
 chapters()
 }
@@ -93,8 +112,8 @@ let s=search.toLowerCase().trim();
 el('chapters').innerHTML=C.map(c=>{
 let rows=c.lessons.filter(l=>(filter==='all'||saved.has(l.id))&&[l.n,l.t,c.name,c.sub].join(' ').toLowerCase().includes(s));
 if(!rows.length)return '';
-return `<details class="panel chapter" data-ch="${c.id}" ${s||filter==='saved'||!folded.has(c.id)?'open':''}><summary><span class="ch-num">Chapter ${c.id}</span><div class="ch-name"><h3>${c.name.split(': ')[1]}</h3><small>${c.sub}</small></div>${i('down',18)}</summary>
-${rows.map(l=>l.lock?`<div class="lesson locked">${emblem(l)}<div><h4>${l.n} &nbsp; ${l.t}</h4></div><small>Coming soon</small></div>`:`<div class="lesson"><a href="#${l.id}">${emblem(l)}<div><h4><span>${l.n}</span> ${l.t}</h4>${meta(l)}</div>${correct(l)===l.qs.length?`<span class="complete">${i('check',16)}</span>`:''}</a>${bookmark(l)}${i('next',17)}</div>`).join('')}</details>`
+return `<details class="panel chapter" data-ch="${c.id}" ${s||filter==='saved'||!folded.has(c.id)?'open':''}><summary><span class="ch-num">${i("layers",16)} Chapter ${c.id}</span><div class="ch-name"><h3>${c.name.split(': ')[1]}</h3><small>${c.sub}</small></div>${i('down',18)}</summary>
+${rows.map(l=>l.lock?`<div class="lesson locked">${emblem(l)}<div><h4>${l.n} &nbsp; ${l.t}</h4></div><small>Coming soon</small></div>`:`<div class="lesson"><a href="#${l.id}">${emblem(l)}<div><h4><span>${l.n}</span> ${l.t}</h4>${meta(l)}</div>${lessonMeter(l)}${correct(l)===l.qs.length?`<span class="complete">${i('check',16)}</span>`:''}</a>${bookmark(l)}${i('next',17)}</div>`).join('')}</details>`
 }).join('')||`<section class="panel empty">${i(search?'search':'save',32)}<h3>${search?'No lessons found':'No saved lessons yet'}</h3><p>${search?'Try a different lesson name or number.':'Select the bookmark beside any lesson to keep it here.'}</p><button class="btn" data-filter="reset">View all lessons</button></section>`;
 app.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(!s&&filter==='all')d.open?folded.delete(d.dataset.ch):folded.add(d.dataset.ch)})
 }
@@ -110,7 +129,7 @@ return `<section class="panel notes">${l.notes.map((note,n)=>typeof note==='stri
 let activeQs=[];
 function practice(list,showLesson=false){
 activeQs=list;
-if(!list.length)return '<section class="panel empty"><h3>No missed questions</h3><p>Choose “Missed it” during practice to add a question here.</p><a href="#mix" class="btn">Try mixed practice</a></section>';
+if(!list.length)return '<section class="panel empty"><h3>No missed questions</h3><p>Choose “Missed it” during practice to add a question here.</p><a href="'+(location.hash.startsWith('#sci')?'#s1/qs">Practice section 1':'#mix">Try mixed practice')+'</a></section>';
 return `<div class="line desc"><span>Try each question before revealing the answer.</span><b id="score"></b></div>`+
 list.map(({q,l,key},idx)=>`<article class="panel question"><div class="point"><span class="num">${idx+1}</span><div>${showLesson?`<a class="source" href="#${l.id}">${l.n} · ${l.t}</a>`:''}<h3>${q[0]}</h3></div></div>
 <div id="answer${idx}" hidden class="answer"><b>${q[1]}</b>${q[2]?`<p>${q[2]}</p>`:''}</div>
@@ -119,7 +138,7 @@ ${[['m','retry','Missed it'],['g','check','Got it']].map(([m,ic,t])=>`<button cl
 }
 function score(){if(el('score'))el('score').textContent=activeQs.filter(q=>state(q)==='g').length+' of '+activeQs.length+' got it'}
 function lesson(l,section){
-last=l.id;put('study-last',last);
+last=l.id+(['slides','qs'].includes(section)?'/'+section:'');put('study-last',last);
 let n=done.indexOf(l),tab=['slides','qs'].includes(section)?section:'notes';
 app.innerHTML=`<div class="reader ${tab==='slides'?'big':''}">${heading(l.t,'Chapter '+l.ch.id+' &nbsp; / &nbsp; Lesson '+l.n,bookmark(l))}${tabs(l,tab)}
 ${tab==='notes'?notes(l):tab==='qs'?practice(qs.filter(q=>q.l===l)):'<div id="deck"></div>'}
@@ -141,7 +160,7 @@ function updateSlide(n){
 if(!deck)return;
 const {l}=deck;
 deck.p=Math.min(deck.n,Math.max(1,n));
-pages[l.id]=deck.p;put('study-pages',pages);
+pages[l.id]=deck.p;put('study-pages',pages,l.id);
 document.querySelectorAll('.slide').forEach(img=>{img.src=imgPath(l,deck.p);img.alt=l.t+', slide '+deck.p});
 document.querySelectorAll('.page').forEach(pg=>pg.textContent=deck.p+' / '+deck.n);
 document.querySelectorAll('[data-deck="prev"]').forEach(b=>b.disabled=deck.p===1);
@@ -180,27 +199,37 @@ document.addEventListener('click',e=>{
 let b=e.target.closest('button');if(!b)return;
 let d=b.dataset;
 if(d.save){
-let id=d.save;saved.has(id)?saved.delete(id):saved.add(id);put('study-saved',[...saved]);b.setAttribute('aria-pressed',saved.has(id));b.title=saved.has(id)?'Remove bookmark':'Bookmark lesson';notify(saved.has(id)?'Lesson saved':'Bookmark removed');if(filter==='saved'&&el('chapters'))chapters()
+let id=d.save;saved.has(id)?saved.delete(id):saved.add(id);put('study-saved',[...saved],id);b.setAttribute('aria-pressed',saved.has(id));b.title=saved.has(id)?'Remove bookmark':'Bookmark lesson';notify(saved.has(id)?'Lesson saved':'Bookmark removed');if(filter==='saved'&&el('chapters'))chapters()
 }else if(d.filter){filter=d.filter==='saved'?'saved':'all';if(d.filter==='reset')el('search').value=search='';chapters()}
 else if(d.answer!=null){
 const box=el('answer'+d.answer);box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);b.innerHTML=i('eye',17)+(box.hidden?'Show answer':'Hide answer')
 }else if(d.mark){
 const k=d.key;
 if(st[k]===d.mark)delete st[k];else st[k]=d.mark;
-put('sg',st);score();b.parentElement.querySelectorAll('.mark').forEach(a=>a.setAttribute('aria-pressed',st[k]===a.dataset.mark))
+if(st[k]==='g')sparkle(b);
+put('sg',st,k);score();b.parentElement.querySelectorAll('.mark').forEach(a=>a.setAttribute('aria-pressed',st[k]===a.dataset.mark))
 }else if(d.deck)slideAction(d.deck);
 else if(d.jump){updateSlide(Number(d.jump));slideAction('grid')}
 else if(b.id==='shuffle'||b.id==='again'){mixed(false);window.scrollTo(0,0)}
 });
 function route(){
 if(screenBox.open)screenBox.close();deck=null;
-const [hash,section]=(location.hash.slice(1)||'home').split('/'),l=find(hash),soon=['english','science'].includes(hash);
-document.querySelectorAll('[data-sub]').forEach(a=>a.classList.toggle('active',a.dataset.sub===(soon?hash:'home')));
+const [hash,section]=(location.hash.slice(1)||'home').split('/'),l=find(hash),soon=hash==='english',sci=sciReady.find(x=>x.id===hash);
+document.querySelectorAll('[data-sub]').forEach(a=>a.classList.toggle('active',a.dataset.sub===(soon?'english':sci||hash.startsWith('science')?'science':'home')));
 if(l)lesson(l,section);
+else if(sci)sciSection(sci,section);
+else if(hash==='science')sciHome();
+else if(hash==='science-review')sciReview();
 else if(hash==='mistakes')mistakes();
 else if(hash==='review'||hash==='mix')mixed(hash==='review');
-else if(soon)app.innerHTML=`<section class="panel empty soon">${i(hash==='science'?'flask':'book',46)}<h1>${hash==='science'?'Science':'English'}</h1><p>Coming soon. Lessons will appear here as you study this subject.</p><a class="btn primary" href="#home">Back to Math</a></section>`;
+else if(soon)app.innerHTML=`<section class="panel empty soon">${i('book',46)}<h1>English</h1><p>Coming soon. Lessons will appear here as you study this subject.</p><a class="btn primary" href="#home">Back to Math</a></section>`;
 else home();
 lastHash=hash;document.title=(app.querySelector('h1')?.textContent||'Math')+' · Studyspace';window.scrollTo(0,0)
 }
-layout();addEventListener('hashchange',route);route();
+layout();addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(e.key==='/' && !e.ctrlKey && !e.metaKey && !e.altKey && el('search') && !document.querySelector('dialog[open]') && e.target.tagName!=='INPUT'){
+    e.preventDefault();el('search').focus();
+  }
+});
+route();
