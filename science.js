@@ -1,6 +1,7 @@
-// Science: the five sections of the exam study guide. Section 1 is written from Salman's notes and the class slides.
+// Science: the five sections of the exam study guide. Section 1 is here, from Salman's notes, notebook and the class slides.
+// Section 2 is in section2.js.
 const SCI=[
-{id:'s1',n:1,t:'Electric charge and static electricity',topics:'Charge, Coulomb’s law, law of electric charges, static electricity, applications, lightning rod, methods of charging and discharging',
+{id:'s1',n:1,sym:'±',t:'Electric charge and static electricity',topics:'Charge, Coulomb’s law, law of electric charges, static electricity, applications, lightning rod, methods of charging and discharging',
 doc:'docs/Electric-Charge-and-Static-Electricity.docx',
 body:[
 ['atoms','Atoms',`<p>All matter is made up of very small particles called atoms.</p>
@@ -11,7 +12,8 @@ body:[
 <ul><li>Neutrons are in the nucleus of all atoms except hydrogen.</li>
 <li>The symbol of a proton is p<sup>+</sup> (charge 1+), a neutron is n (charge 0), and an electron is e<sup>−</sup> (charge 1−).</li>
 <li>A proton and a neutron have the same mass (1). An electron is the lightest, with a relative mass of 1/1,840 (about 1/2000).</li>
-<li>Even though the masses of protons and electrons are very different, the magnitude (amount) of their charge is equal. They are just oppositely charged.</li></ul>`],
+<li>Even though the masses of protons and electrons are very different, the magnitude (amount) of their charge is equal. They are just oppositely charged.</li></ul>
+<div class="tbl"><table><tr><th>Particle</th><th>Mass (kg)</th></tr><tr><td>Proton</td><td>1.6726 × 10<sup>−27</sup></td></tr><tr><td>Neutron</td><td>1.6749 × 10<sup>−27</sup></td></tr><tr><td>Electron</td><td>9.11 × 10<sup>−31</sup></td></tr></table></div>`],
 ['charge','Charges exert forces',`<ul><li>Charge is a physical property.</li>
 <li>An object can have a positive charge, a negative charge, or no charge at all. Charge is best understood by learning how objects interact.</li>
 <li>Charged objects exert a force (a push or a pull) on other charged objects.</li>
@@ -45,7 +47,8 @@ body:[
 <li>If you use a cloth to rub a plastic ruler, electrons move from the cloth to the ruler. The ruler gains electrons and becomes negatively charged, while the cloth loses electrons and becomes positively charged.</li></ul>
 @friction@
 <ul><li>Electrons do not always stay attached to atoms and can sometimes be removed by rubbing.</li></ul>
-<div class="ex"><b>Ex:</b> The friction of rubbing a balloon on your hair causes electrons to move from your hair to the balloon. Your hair and the balloon become oppositely charged and attract each other.</div>`],
+<div class="ex"><b>Ex:</b> The friction of rubbing a balloon on your hair causes electrons to move from your hair to the balloon. Your hair and the balloon become oppositely charged and attract each other.</div>
+<div class="ex"><b>Ex:</b> A balloon rubbed with wool can pull on a stream of water.</div>`],
 ['conduction','Conduction',`<ul><li>Charging by conduction happens when electrons move from one object to another by direct contact.</li>
 <li>For example, when you touch an uncharged piece of metal with a positively charged glass rod, the electrons from the metal will move to the glass rod. The metal loses electrons and becomes positively charged.</li></ul>
 @conduction@
@@ -66,6 +69,7 @@ body:[
 <ul><li>If a negatively charged ruler touches the rod of the electroscope, electrons move from the ruler to the electroscope. The leaves become negatively charged and repel each other.</li>
 <li>If something that is positively charged touches the neutral rod, electrons move off the electroscope. Then, the leaves become positively charged and repel each other.</li>
 <li>An electroscope can show that an object is charged, but it can’t show whether the charge is positive or negative.</li>
+<li>The leaves also repel by <b>induction</b>, when a charged object is near the knob but doesn’t touch it. A negative balloon pushes electrons down into the leaves. A positive glass rod pulls electrons up, so the leaves become positive. The electroscope stays neutral overall.</li>
 <li>The more the leaves repel each other, the greater the charge is.</li>
 <li>An electroscope can’t tell you the exact magnitude (amount) of the charge.</li>
 <li>The parts of an electroscope are the metal knob, rubber stopper, metal rod, glass container, and metal leaves. <b>(Learn to draw it)</b></li></ul>`],
@@ -79,7 +83,9 @@ body:[
 <ul><li>Insulators do not conduct charges very well because their electrons can’t move freely.</li><li>The electrons are tightly held in the atoms of the insulator.</li>
 <li>The insulating material in a lamp stops charges from leaving the wire and protects you from being shocked.</li>
 <li>Insulators have 5-8 valence electrons in their outermost shell.</li><li>Insulators are also poor conductors of heat.</li>
-<li><b>Plastic, rubber, glass, wood, and air are good insulators.</b></li></ul>`],
+<li><b>Plastic, rubber, glass, wood, and air are good insulators.</b> Cloth is one too.</li></ul>
+<h3>Our light bulb test</h3>
+<div class="tbl"><table><tr><th>Light bulb on</th><th>Light bulb off</th></tr><tr><td>Paper clip, pencil, coin</td><td>Hand, dollar bill, eraser</td></tr></table></div>`],
 ['static','Static electricity',`<p><b>Static electricity</b> is electric charge at rest on an object.</p>
 <ul><li>When something is static, it is not moving. The charge stays on the object, so the object keeps its charge.</li>
 <li>Static electricity builds up on the surface of an insulator. The charge can’t easily flow away from the insulator, which is why it is called static.</li>
@@ -124,34 +130,3 @@ qs:[
 {id:'s3',n:3,t:'Momentum',topics:'Factors affecting momentum, collisions, elastic and inelastic collisions, Newton’s third law, real world examples and applications, graphs'},
 {id:'s4',n:4,t:'Fluids and pressure with FBD',topics:'Fluids and properties, pressure, units, atmospheric and water pressure, applications'},
 {id:'s5',n:5,t:'Buoyant forces',topics:'Buoyant forces, FBD, density, factors to change density, submarine and ship model'}];
-const sciReady=SCI.filter(s=>s.body);
-const sciQs=sciReady.flatMap(s=>s.qs.map((q,n)=>({l:{id:s.id,n:'Section '+s.n,t:s.t},q,n,key:s.id+'-'+n})));
-
-function sciHome(){
-const n=Math.round(sciReady.length*100/SCI.length);
-app.innerHTML=`<div class="sci"><section class="hero"><div class="hero-copy"><div class="eyebrow"><b>${i('calendar',15)} Semester 1</b><span></span> Physics</div>
-<h1>Science <span>study guide</span></h1>
-<div class="stats"><span>${i('book')} ${SCI.length} sections</span><span>${i('pen')} ${sciQs.length} questions</span></div>
-<div class="group"><a class="btn primary" href="#s1">Study section 1 ${i('arrow',18)}</a><a class="btn glass" href="#s1/qs">${i('pen',18)}Practice</a></div></div><img src="storm.svg" alt="" class="art"></section>
-<div class="dashboard"><section class="library"><div class="library-head"><h2>Sections</h2></div>
-<section class="panel chapter">${SCI.map(s=>{const e=`<span class="emblem s${s.n}e">${s.body?'±':i('lock')}</span>`,name=`<h4><span>${s.n}</span> ${s.t}</h4><span class="topics">${s.topics}</span>`;
-return s.body?`<div class="lesson"><a href="#${s.id}">${e}<div>${name}</div></a>${i('next',17)}</div>`:`<div class="lesson locked">${e}<div>${name}</div><small>Coming soon</small></div>`}).join('')}</section></section>
-<aside>${progress(sciQs,'science-review')}<section class="panel coverage"><h3>Exam guide coverage <b>${n}%</b></h3><div class="track"><div style="width:${n}%"></div></div><p>${sciReady.length} of ${SCI.length} sections ready</p><small>Next up: section 2, electric current and Ohm’s law</small></section></aside></div></div>`;
-}
-function sciHead(title,sub,extra=''){
-return `<div class="page-head"><a href="#science" class="back">${i('back',17)}All sections</a><div class="eyebrow">${sub}</div><div class="headline"><h1>${title}</h1>${extra}</div></div>`}
-function sciSection(s,tab){
-const isQ=tab==='qs';
-app.innerHTML=`<div class="reader sci">${sciHead(s.t,'Science &nbsp; / &nbsp; Section '+s.n)}
-<nav class="tabs" aria-label="Section parts"><a class="${isQ?'':'active'}" href="#${s.id}">${i('book',17)}Notes and models</a><a class="${isQ?'active':''}" href="#${s.id}/qs">${i('pen',17)}Practice</a><a class="docbtn" href="${s.doc}" download>${i('download',17)}Word notes</a></nav>
-${isQ?practice(sciQs.filter(q=>q.l.id===s.id)):`<div class="jump" role="navigation" aria-label="Topics in this section">${s.body.map(([k,t])=>`<button data-topic="${k}">${t}</button>`).join('')}</div>
-${s.body.map(([k,t,h])=>`<section class="panel topic" id="t-${k}"><h2>${t}</h2>${h.replace(/@(\w+)@/g,(_,m)=>Model.html(m))}</section>`).join('')}
-<div class="line"><a class="btn primary" href="#${s.id}/qs">Practice ${s.qs.length} questions ${i('arrow',17)}</a><a class="btn" href="${s.doc}" download>${i('download',17)}Download the Word notes</a></div>`}
-<div class="line pager"><span></span><a href="#science">All sections${i('next',16)}</a></div></div>`;
-isQ?score():Model.start(app);
-}
-let sciMissed=[];
-function sciReview(){
-if(lastHash!=='science-review')sciMissed=sciQs.filter(q=>state(q)==='m');
-app.innerHTML=`<div class="reader sci">${sciHead('Review missed questions','Science')}${practice(sciMissed,true)}</div>`;score()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(b)el('t-'+b.dataset.topic).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});

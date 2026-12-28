@@ -1,4 +1,4 @@
-// Section 1 models. Every drawing is made here in SVG, so there are no picture files to load.
+// Section 1 models (section 2 is in models2.js). Every drawing is made here in SVG, so there are no picture files to load.
 // mv(): a shape that moves when the step changes. on: the steps it is visible in.
 const Model=(()=>{
 const P=(r=10)=>`<circle class="qp" r="${r}"/><path class="qs" d="M${-r*.5} 0h${r}M0 ${-r*.5}v${r}"/>`;
@@ -58,11 +58,12 @@ s+=mv('<path class="string" d="M0 78q-8 22 4 42t-4 34"/><path class="balloon" d=
 [60,98,136,174,212,250].forEach(y=>{s+=at(P(9),380,y);s+=mv(N(9),[[412,y+17],[437,y]])});
 return s+T(408,304,'Neutral wall','b')+on('1',A(294,236,46,0)+T(318,262,'attraction','m')+T(402,28,'positive','pos','end')+T(414,28,'negative','neg','start'))}},
 
-electroscope:{w:640,n:[0,560],h:400,steps:['Not charged','Negative ruler touches','Positive object touches'],caps:['With no charge, the leaves hang straight down.','Electrons move from the ruler into the electroscope. Both leaves become negative and repel.','Electrons move off the electroscope. Both leaves become positive and repel.'],
+electroscope:{w:640,n:[0,560],h:400,steps:['Not charged','Negative ruler touches','Positive object touches','Negative balloon nearby'],caps:['With no charge, the leaves hang straight down.','Electrons move from the ruler into the electroscope. Both leaves become negative and repel.','Electrons move off the electroscope. Both leaves become positive and repel.','The balloon does not touch, so this is induction. Electrons are pushed down into the leaves and they repel. The electroscope stays neutral overall.'],
 svg:()=>{let s=`<path class="flask" d="M292 116V172L212 340Q204 366 232 368H408Q436 366 428 340L348 172V116"/><path class="rubber" d="M284 92H356L346 136H294Z"/><path class="rod" d="M320 60V262"/><circle class="knob" cx="320" cy="48" r="20"/>
-<g class="leaf" data-rot="3;24;24" transform="translate(319 260)"><path class="foil" d="M-6 0H1V74H-10Z"/></g><g class="leaf" data-rot="-3;-24;-24" transform="translate(321 260)"><path class="foil" d="M6 0H-1V74H10Z"/></g>`;
+<g class="leaf" data-rot="3;24;24;24" transform="translate(319 260)"><path class="foil" d="M-6 0H1V74H-10Z"/></g><g class="leaf" data-rot="-3;-24;-24;-24" transform="translate(321 260)"><path class="foil" d="M6 0H-1V74H10Z"/></g>`;
 s+=on('1',at(N(8),296,318)+at(N(8),345,318)+at(N(7),320,240)+at(N(7),320,200)+at(N(7),314,48)+`<g><rect class="ruler" x="346" y="32" width="200" height="30" rx="4"/>${[370,402,434,466,498,528].map(x=>at(N(8),x,47)).join('')}</g>`+T(446,20,'Negatively charged ruler','neg')+A(420,80,60,180));
 s+=on('2',at(P(8),296,318)+at(P(8),345,318)+at(P(7),320,240)+at(P(7),320,200)+at(P(7),314,48)+`<g><rect class="glass" x="346" y="32" width="200" height="30" rx="15"/>${[370,402,434,466,498,524].map(x=>at(P(8),x,47)).join('')}</g>`+T(446,20,'Positively charged object','pos')+A(360,80,60,0)+T(432,85,'electrons','m','start'));
+s+=on('3',at(N(8),296,318)+at(N(8),345,318)+at(N(7),320,240)+at(P(7),312,44)+at(P(7),328,52)+`<ellipse class="balloon" cx="426" cy="62" rx="44" ry="50"/>${[[418,36],[448,34],[408,62],[436,62],[464,60],[420,90],[450,90]].map(([x,y])=>at(N(7),x-10,y)).join('')}`+T(477,58,'Negative','neg','start')+T(477,76,'balloon','neg','start')+A(344,170,52,90)+T(378,196,'electrons','m','start'));
 [[48,300,'Metal knob'],[110,286,'Rubber stopper'],[190,319,'Metal rod'],[250,254,'Glass container'],[312,300,'Metal leaves']].forEach(([y,x,t])=>s+=lead(150,y,x,y)+T(142,y+5,t,'b','end'));
 return s}},
 
@@ -109,7 +110,7 @@ const coulomb=()=>`<figure class="model" id="coulomb"><div class="stage"><svg vi
 
 const narrow=matchMedia('(max-width:700px)'); // phones crop the empty edges so labels stay readable
 const html=(id)=>{
- if(id==='coulomb')return coulomb();
+ if(custom[id])return custom[id].html();
  const m=list[id];
  return `<figure class="model" data-model="${id}" data-step="0"><div class="stage"><svg viewBox="${narrow.matches&&m.n?m.n[0]+" 0 "+m.n[1]:"0 0 "+m.w} ${m.h}" class="${m.n?"":"wide"}" role="img" aria-label="${m.steps?m.caps[0]:m.cap}">${m.svg()}</svg></div>
 ${m.steps?`<div class="seg" role="group" aria-label="Steps">${m.steps.map((s,k)=>`<button data-step="${k}" aria-pressed="${!k}">${s}</button>`).join('')}</div>`:''}<figcaption aria-live="polite">${m.steps?m.caps[0]:m.cap}</figcaption></figure>`};
@@ -136,11 +137,13 @@ function drawForce(){
  $('cf').style.width=(F*100)+'%';$('ct').textContent=!F?'No force':rep?'Repel':'Attract';
  document.querySelectorAll('#coulomb [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===[q1,q2,r].join()));
 }
+const custom={coulomb:{html:coulomb}};
 function start(root){
+ for(const k in custom)if(custom[k].start&&root.querySelector('#'+k))custom[k].start();
  root.querySelectorAll('.model[data-model]').forEach(f=>step(f,0));
  if(document.getElementById('coulomb')){setForce('100,-100,1');for(const k of['k1','k2','k3'])document.getElementById(k).oninput=drawForce}
 }
 function setForce(v){v.split(',').forEach((n,k)=>document.getElementById('k'+(k+1)).value=n);drawForce()}
-document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;b.dataset.c?setForce(b.dataset.c):step(b.closest('.model'),+b.dataset.step)});
-return {html,start,step,setForce,list};
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;if(b.dataset.c)setForce(b.dataset.c);else if(b.dataset.step)step(b.closest('.model'),+b.dataset.step)});
+return {html,start,step,setForce,list,custom,draw:{P,N,at,on,T,A,lead}};
 })();
