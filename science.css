@@ -108,3 +108,15 @@
 .tbl{overflow-x:auto;margin:16px 0}.tbl table{border-collapse:collapse;width:100%;font-size:15.5px}.tbl th{text-align:left;font-weight:750;background:var(--shade)}.tbl th,.tbl td{padding:9px 14px;border:1px solid var(--line)}
 .ex p{margin:2px 0}.formula+.formula{margin-top:-2px}.formula small{font:500 14px Jakarta,sans-serif}
 @media(max-width:700px){.graphs{grid-template-columns:1fr}.knobs.two2{grid-template-columns:1fr}.tbl th,.tbl td{padding:8px 9px;font-size:14px}.model text.sm{font-size:13px}#ohm text{font-size:14px}.model text.big{font-size:34px}.model text.eq{font-size:34px}.eqline{font-size:18px}}
+
+/* Section 3 */
+.s3e{background:#ffe3dd;color:#c0452f;font-size:24px}
+.mo-body{stroke:#5c6a6d;stroke-width:1.5;stroke-linejoin:round}.mo-c1{fill:#e2594c}.mo-c2{fill:#3a78d8}.mo-box{fill:#dfe6e8}.mo-glass{fill:#cfeaf0}
+.arr.mo-p path{stroke:var(--accent);stroke-width:5}.arr.mo-p .tip{fill:var(--accent);stroke:none}
+.mo-tape{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}.mo-dot{fill:var(--ink)}
+.plot.mo-dim{stroke:var(--muted);opacity:.45}.plot.mo-hot{stroke:var(--accent);stroke-width:7;stroke-linecap:round}
+.mo-felt{fill:#1f5e57}.mo-ball{stroke:#0003;stroke-width:1.5}.mo-white{fill:#fbfaf5}.mo-red{fill:#d6463a}.mo-blue{fill:#3a78d8}
+.model text.mo-on{fill:#fff}.model text.mo-ink{fill:#16302d}
+.arr.mo-lite path{stroke:#ffd23f}.arr.mo-lite .tip,.arr.mo-act .tip{fill:#ffd23f;stroke:none}.arr.mo-act path{stroke:#ffd23f;stroke-width:5}.arr.mo-act .tip{stroke:#1f5e57;stroke-width:1}.arr.mo-rea path{stroke:#ffb0a6;stroke-width:5}.arr.mo-rea .tip{fill:#ffb0a6;stroke:#1f5e57;stroke-width:1}
+.mo-bat{fill:#e0a85c;stroke:#9a6a28;stroke-width:1.5}.mo-grip{fill:#3f6f53}.mo-base{fill:#fbfaf5;stroke:#8d9c9a;stroke-width:1.5}.mo-stitch{stroke:#d6463a;stroke-width:2;fill:none}
+.mo-block{stroke:#0003;stroke-width:1.5}.mo-b1{fill:#2867c9}.mo-b2{fill:#c0452f}.mo-pop{fill:#ffc928;stroke:#d08f00;stroke-width:1.5;stroke-linejoin:round}
