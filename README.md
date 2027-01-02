@@ -3,7 +3,7 @@
 My semester 1 study guide.
 
 - **Math:** 8 lessons with key points, practice questions and slides
-- **Science:** 5 sections. Sections 1 and 2 are ready, with notes, models and practice
+- **Science:** 5 sections with notes, models and practice
 
 Progress is saved in the browser you use.
 

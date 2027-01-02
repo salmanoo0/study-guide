@@ -120,3 +120,30 @@
 .arr.mo-lite path{stroke:#ffd23f}.arr.mo-lite .tip,.arr.mo-act .tip{fill:#ffd23f;stroke:none}.arr.mo-act path{stroke:#ffd23f;stroke-width:5}.arr.mo-act .tip{stroke:#1f5e57;stroke-width:1}.arr.mo-rea path{stroke:#ffb0a6;stroke-width:5}.arr.mo-rea .tip{fill:#ffb0a6;stroke:#1f5e57;stroke-width:1}
 .mo-bat{fill:#e0a85c;stroke:#9a6a28;stroke-width:1.5}.mo-grip{fill:#3f6f53}.mo-base{fill:#fbfaf5;stroke:#8d9c9a;stroke-width:1.5}.mo-stitch{stroke:#d6463a;stroke-width:2;fill:none}
 .mo-block{stroke:#0003;stroke-width:1.5}.mo-b1{fill:#2867c9}.mo-b2{fill:#c0452f}.mo-pop{fill:#ffc928;stroke:#d08f00;stroke-width:1.5;stroke-linejoin:round}
+
+/* Section 4 */
+.s4e{background:#dcf3f7;color:#17748a;font-size:19px}
+.fl-box{fill:#cfe3f5;stroke:var(--ink);stroke-width:2.5}.fl-ax path{stroke:var(--muted);stroke-width:1.6;fill:none}
+.fl-tyre{fill:#33474a}.fl-air{fill:#e6f4f6;stroke:#8fb3b8;stroke-width:1.5}.fl-p{fill:#3a78d8}.stage .fl-air~.arr path{stroke:#23383a}.stage .fl-air~.arr .tip{fill:#23383a;stroke:none}
+.fl-man path,.fl-man circle{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.fl-man .fl-foot{stroke:var(--posbg);stroke-width:8}
+.fl-snow{fill:#dfeef5;stroke:#9dbccb;stroke-width:1.5}.fl-shoe{fill:#d6463a}.fl-leg{fill:#33474a}.fl-heel{fill:#24416e}
+.fl-rind{fill:#3f8f4f}.fl-melon{fill:#ef6a63}.fl-ruler{fill:#f3cf6d;stroke:#b98f27;stroke-width:1.5}.fl-knife{fill:#c4ced1;stroke:#74858a;stroke-width:1.5}.fl-grip{fill:#33474a}
+.fl-glass{fill:#cfeaf040;stroke:#6fa7b4;stroke-width:2.5}.fl-liq,.fl-water{fill:#7cc0de}.fl-plunge{fill:#8d9c9a}.fl-tube{stroke:#6fa7b4;stroke-width:9;fill:none}
+.fl-balloon{fill:#9fd3dc;stroke:#4f96a4;stroke-width:2}.arr.fl-out path{stroke:#b3261e}.arr.fl-out .tip{fill:#b3261e;stroke:none}.arr.fl-in path{stroke:var(--neg)}.arr.fl-in .tip{fill:var(--neg);stroke:none}
+.fl-bar{fill:var(--accent)}.fl-sky,.fl-sea{stroke:none;fill:#4aa3d9}.fl-s0{opacity:.03}.fl-s1{opacity:.08}.fl-s2{opacity:.14}.fl-s3{opacity:.2}.fl-s4{opacity:.28}.fl-sea{fill:#2b6fb5}.fl-d0{opacity:.05}.fl-d1{opacity:.1}.fl-d2{opacity:.15}.fl-d3{opacity:.2}.fl-d4{opacity:.26}.fl-d5{opacity:.32}
+.fl-land{fill:#c9a778}.fl-diver circle{fill:#16302d}.fl-diver path{stroke:#16302d;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fl-stand{fill:#8d9c9a}.fl-jet path{stroke:#4aa3d9;stroke-width:7;fill:none;stroke-linecap:round}.fl-dam{fill:#aab3b3;stroke:#717c7c;stroke-width:2}
+.fl-cup{fill:#cfeaf040;stroke:#6fa7b4;stroke-width:3}.fl-juice{fill:#f5b04a}.fl-straw{fill:#fff;stroke:#c0452f;stroke-width:2.5}.fl-juice2{fill:#ef9a22}.arr.fl-white path{stroke:#5b3200}.arr.fl-white .tip{fill:#5b3200;stroke:none}
+.fl-body{fill:#f3d9c4;stroke:#c59a7a;stroke-width:2}.fl-lung{fill:#d98a9c;stroke:#a8546a;stroke-width:2}.fl-pipe{stroke:#a8546a;stroke-width:14;fill:none;stroke-linecap:round}.fl-mus{stroke:#9c3a2e;stroke-width:8;fill:none;stroke-linecap:round}
+
+/* Section 5 */
+.s5e{background:#e6e2fb;color:#5b46c0;font-size:24px}
+.bu-sky{fill:#dff1f7}.bu-sea{fill:#7cc0de}.bu-bed{fill:#e2c88f}.bu-box{fill:#c2574b;stroke:#8f352b;stroke-width:1.5}.bu-rock{fill:#8b9196;stroke:#5c6266;stroke-width:1.5}
+.stage .bu-sky~.arr:not(.mo-p) path,.stage .bu-sky~.fade .arr:not(.mo-p) path{stroke:#16302d}.stage .bu-sky~.arr:not(.mo-p) .tip,.stage .bu-sky~.fade .arr:not(.mo-p) .tip{fill:#16302d;stroke:none}
+.stage .bu-sky~.fade .arr.mo-p path{stroke:#0a6b57}.stage .bu-sky~.fade .arr.mo-p .tip{fill:#0a6b57;stroke:none}
+.bu-duck{fill:#9a6b3d;stroke:#6d4722;stroke-width:1.5}.bu-beak{fill:#f0a92e}.bu-eye{fill:#16302d}.bu-fish{fill:#8fa9b5;stroke:#566f7b;stroke-width:1.5;stroke-linejoin:round}.bu-fin{fill:#6f8b98}.bu-ice{fill:#f2fbfe;stroke:#8fc3d3;stroke-width:2}
+.bu-steel{fill:#6d777c;stroke:#454d51;stroke-width:1.5}.bu-air{fill:#dff1f7}
+.bu-hull{fill:#5b666b}.bu-tankair{fill:#f4f8f9}.bu-tankw{fill:#2f86c9}.bu-rim{fill:none;stroke:#454d51;stroke-width:4}.bu-inner{fill:#7b868b;stroke:#454d51;stroke-width:2.5}.bu-deck{stroke:#454d51;stroke-width:3}
+.bu-blad{fill:#f4c542;stroke:#a87a12;stroke-width:2}
+.model text.bu-red{fill:#8f1d12;font-weight:750}
+.stage .fl-water~.arr:not(.mo-p) path,.stage .fl-water~.ptline{stroke:#16302d}.stage .fl-water~.arr:not(.mo-p) .tip{fill:#16302d;stroke:none}
